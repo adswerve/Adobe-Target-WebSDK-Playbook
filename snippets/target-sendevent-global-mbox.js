@@ -8,7 +8,7 @@ alloy("sendEvent", {
   renderDecisions: true,
 
   personalization: {
-    sendDisplayEvent: true // Prevents automatic display event (handle manually later)
+    sendDisplayEvent: false // Prevents automatic display event (handle manually later)
   },
 
   edgeConfigOverrides: {
@@ -27,25 +27,25 @@ alloy("sendEvent", {
 }).then(function (response) {
   const offers = response.propositions
   window.propositions = offers // Make offers globally accessible if needed
-  propositions.forEach((proposition, index) => {
+  // propositions.forEach((proposition, index) => {
 
-    // Each proposition can have multiple 'items', so we loop through them too
-    if (Array.isArray(proposition.items)) {
-      proposition.items.forEach(item => {
-        const meta = item.meta;
-        if (meta) {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: 'adobeTargetResponse',
-            activityId: meta['activity.id'],
-            activityName: meta['activity.name'],
-            experienceId: meta['experience.id'],
-            experienceName: meta['experience.name'],
-            geoCity: meta['geo.city'],
-            geoCountry: meta['geo.country']
-          })
-        }
-      });
-    }
-  });
+  //   // Each proposition can have multiple 'items', so we loop through them too
+  //   if (Array.isArray(proposition.items)) {
+  //     proposition.items.forEach(item => {
+  //       const meta = item.meta;
+  //       if (meta) {
+  //         window.dataLayer = window.dataLayer || [];
+  //         window.dataLayer.push({
+  //           event: 'adobeTargetResponse',
+  //           activityId: meta['activity.id'],
+  //           activityName: meta['activity.name'],
+  //           experienceId: meta['experience.id'],
+  //           experienceName: meta['experience.name'],
+  //           geoCity: meta['geo.city'],
+  //           geoCountry: meta['geo.country']
+  //         })
+  //       }
+  //     });
+  //   }
+  // });
 });

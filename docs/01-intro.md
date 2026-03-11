@@ -24,3 +24,7 @@ Prioritize matching the client's existing naming convention. If one does not exi
 
 **Reference:**
 https://jimalytics.com/tag-management/adobe-launch-naming-conventions/
+
+
+## 1.3 Access
+Please make sure you have access to the following: Adobe Target, Adobe Launch (Data Collection), AEP (specificially for Datasets), and Datastreams.
