@@ -20,7 +20,7 @@ const fetchAndApplyPropositions = function () {
         data: targetData,
         decisionScopes: personalizationScopes.scopes
     }).then((function (response) {
-        window.webSDKResponse = response;
+        // Keep Web SDK response scoped locally rather than attaching it to window
         const propositions = response.propositions;
 
         if (propositions.length > 0) {

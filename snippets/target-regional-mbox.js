@@ -28,7 +28,6 @@
   }).then(function(response){
     const offers = response.propositions
     console.log('Offers received for nonglobal-mbox:', offers)
-    window.propositions = offers // Make offers globally accessible if needed
     
     // Manually apply the propositions using the applyPropositions command
     return alloy('applyPropositions', {
