@@ -1,6 +1,6 @@
   // Example of how to access and push response tokens to the data layer
   
-  window.propositions = offers // Make offers globally accessible if needed
+  const propositions = offers // Keep propositions scoped locally (avoid exposing on window)
   propositions.forEach((proposition, index) => {
 
     // Each proposition can have multiple 'items', so we loop through them too

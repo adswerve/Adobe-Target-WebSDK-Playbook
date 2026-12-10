@@ -25,8 +25,7 @@ alloy("sendEvent", {
 
   data: _satellite.getVar('Target Web SDK Data')
 }).then(function (response) {
-  const offers = response.propositions
-  window.propositions = offers // Make offers globally accessible if needed
+  const propositions = response.propositions // Keep propositions scoped locally (avoid exposing on window)
   // propositions.forEach((proposition, index) => {
 
   //   // Each proposition can have multiple 'items', so we loop through them too
